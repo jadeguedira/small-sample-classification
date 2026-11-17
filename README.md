@@ -23,6 +23,23 @@ Metric: AUC. 5 submissions/day per team.
 | `submissions/` | Generated submission CSVs (not committed). |
 | `submissions_log.csv` | One line per Kaggle submission, written **before** submitting. |
 
+## Using the harness
+
+```python
+import sys; sys.path.insert(0, '..')   # from notebooks/
+from src.harness import cv_score, compare, make_submission
+
+a = cv_score(pipeline_a)        # repeated stratified 5-fold x 10, seed 42 (src/config.py)
+b = cv_score(pipeline_b)
+print(a, b, compare(a, b))      # paired fold-by-fold: mean_diff, diff_std, wins_b
+make_submission(pipeline_b, "name")   # -> submissions/name.csv
+```
+
+- Same defaults for everyone, so all models are scored on the same 50 folds.
+- `compare` refuses results computed with different (k, repeats, seed): pairing folds only
+  makes sense on identical folds.
+- Put scaling and feature selection **inside** the pipeline, never before `cv_score`.
+
 ## Rules
 
 - Feature selection lives **inside** the pipeline, never on the full train set.
