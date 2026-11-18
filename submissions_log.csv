@@ -1,2 +1,3 @@
 date,who,name,pipeline,cv_mean,cv_std,public_auc,why
-2026-11-18,Jade,logreg_kfeat8,scaler+SelectKBest(f_classif k_feat=8)+LogReg(L2),0.8569,0.0493,,first baseline with selection
+2026-11-18,Jade,logreg_kfeat8,scaler+SelectKBest(f_classif k_feat=8)+LogReg(L2),0.8569,0.0493,0.86002,first baseline with selection
+2026-11-18,Jade,logreg_kfeat50,scaler+SelectKBest(f_classif k_feat=50)+LogReg(L2),0.8261,0.0671,0.86020,Ext 3 leaderboard check: leaky CV 0.909 vs proper 0.826
