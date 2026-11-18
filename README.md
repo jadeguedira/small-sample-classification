@@ -25,6 +25,29 @@ Metric: AUC. 5 submissions/day per team.
 
 ## Using the harness
 
+### What to pass
+
+An **unfitted scikit-learn estimator**, ideally a `Pipeline` (`sklearn.pipeline.make_pipeline`)
+that chains preprocessing, feature selection and the model, e.g.
+`make_pipeline(StandardScaler(), SelectKBest(f_classif, k=10), LogisticRegression())`.
+The final step must have `predict_proba` (or `decision_function`). The same object goes to
+`cv_score` and `make_submission`; the harness clones and fits it itself.
+
+### What you get
+
+`cv_score` returns a `CVResult`. `print(result)` shows:
+
+| Value | Meaning |
+|---|---|
+| `AUC` (`mean`) | Mean validation AUC over the 50 folds. The number to compare. |
+| `fold std` | Spread over the 50 folds: how much the score depends on which rows validate. |
+| `repeat std` | Spread over the 10 repeat means: how precise the CV estimate itself is. |
+| `train` (`train_mean`) | Mean AUC on the training folds. Far above `AUC` = overfitting. |
+
+`result.fold_scores` holds the 50 raw scores.
+
+### Example
+
 ```python
 import sys; sys.path.insert(0, '..')   # from notebooks/
 from src.harness import cv_score, compare, make_submission

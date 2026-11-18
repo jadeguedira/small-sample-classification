@@ -1,1 +1,2 @@
 date,who,name,pipeline,cv_mean,cv_std,public_auc,why
+2026-11-18,Jade,logreg_kfeat8,scaler+SelectKBest(f_classif k_feat=8)+LogReg(L2),0.8569,0.0493,,first baseline with selection
