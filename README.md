@@ -19,7 +19,7 @@ Metric: AUC. 5 submissions/day per team.
 | Path | What |
 |---|---|
 | `src/harness.py` | Shared CV scoring + submission writer. Everyone scores pipelines through it. |
-| `notebooks/` | Experiments, one notebook per person/topic (`eda.ipynb`, `ext3_leakage.ipynb`, ...). |
+| `notebooks/` | Experiments, one notebook per topic, numbered in order: `00_check_harness` (harness checks), `01_baseline` (logistic regression with feature selection), `02_leakage` (Extension 3), then `03_...`. |
 | `submissions/` | Generated submission CSVs (not committed). |
 | `submissions_log.csv` | One line per Kaggle submission, written **before** submitting. |
 
