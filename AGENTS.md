@@ -20,13 +20,13 @@ The user's messages in the chat win over this file.
 ## Architecture
 
 ```
-data/                  Kaggle CSVs (not committed, download from Kaggle)
+data/                  competition CSVs (not committed, not shared)
 src/config.py          paths, SEED = 42, N_SPLITS = 5, N_REPEATS = 10
 src/harness.py         load_data, get_cv, cv_score -> CVResult, compare, make_submission
 notebooks/00_*.ipynb   harness checks (reproducibility, AUC 0.5 sanity, submission format)
 notebooks/01_*.ipynb   baseline: logistic regression with SelectKBest, k_feat curve, nested CV
-notebooks/02_*.ipynb   Extension 3: information leakage (selection before vs inside CV)
-notebooks/03_* ...     next experiments, one notebook per topic, numbered in order
+notebooks/02_*.ipynb   information leakage extension (selection before vs inside CV)
+notebooks/03_* to 07_* one notebook per topic, numbered in order (see README.md)
 submissions/           generated submission CSVs (not committed)
 submissions_log.csv    one line per Kaggle submission
 ```
@@ -38,9 +38,8 @@ submissions_log.csv    one line per Kaggle submission
 - Harness interface: `cv_score(pipeline)`, `compare(a, b)`, `make_submission(pipeline, name)`.
   `compare` refuses results computed with different (folds, repeats, seed).
 - Naming: `k` = number of CV folds, `k_feat` = number of selected features.
-- Ownership: Jade owns the harness, the validation protocol and notebooks 00 to 02 (Extension 3).
-  The other member owns model exploration, the final model notebook and Extension 4.
-  Never edit the other member's notebooks: list the issue (file, cell, what and why) instead.
+- Ownership: each member owns their own notebooks. Never edit the other member's notebooks:
+  list the issue (file, cell, what and why) instead.
 
 ## ML rules
 
@@ -54,14 +53,6 @@ submissions_log.csv    one line per Kaggle submission
 - Always report the spread with a score: fold std, and train AUC to show overfitting.
 - Never choose a model on the public score: 395 rows carry about +/- 0.02 of noise.
 - Fixed seeds everywhere, taken from `src/config.py`.
-
-## What is known so far
-
-- All 150 features, logistic regression: CV 0.757, train 1.000 (overfitting on noise).
-- Top 8 features by correlation, logistic regression: CV 0.857, public 0.860. Train 0.883: the
-  model now underfits, a linear boundary is too simple. Leads: constructed features (products,
-  squares of the selected features) or nonlinear models on the selected features.
-- Selecting features before CV inflates the CV score by up to 0.08 (notebook 02).
 
 ## Writing notebooks
 
@@ -100,7 +91,7 @@ submissions_log.csv    one line per Kaggle submission
   `date,who,name,pipeline,cv_mean,cv_std,public_auc,why`. Fill `public_auc` once known.
 - Do not commit or push unless the user asks.
 - Kaggle rules: cite any external source used; generative AI use must be declared in the report.
-  Code and data must never be shared publicly.
+  The competition data must never be shared publicly (`data/` is git-ignored).
 
 ## Commands
 
